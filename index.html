@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每週財經會計知識庫 | 創刊號：IFRS 18 專題與實務指南</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            50: '#f0f5ff',
+                            100: '#e0ebff',
+                            200: '#c3d7fe',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 380px;
+            max-height: 450px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .tab-btn.active {
+            border-bottom-color: #1d4ed8;
+            color: #1d4ed8;
+            background-color: #ffffff;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed min-h-screen flex flex-col text-base">
+
+    <div class="bg-navy-950 text-blue-200 text-sm py-2.5 px-4 text-center font-bold border-b border-navy-800 flex flex-wrap justify-center items-center gap-2">
+        <span class="bg-amber-400 text-navy-950 px-3 py-0.5 rounded-full text-xs font-black shadow-sm">🎉 創刊號重磅登場</span>
+        <span>【每週小知識】第 1 期正式發布：IFRS 18 財務表達重塑與營運 KPI 影響全面解析</span>
+        <a href="#summary" class="text-white underline hover:text-blue-300 ml-2 font-extrabold">立即研讀創刊專題 →</a>
+    </div>
+
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-md border-b border-blue-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl">📚</span>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-black text-xl sm:text-2xl text-navy-950 leading-tight tracking-tight">每週財經會計知識庫</h1>
+                            <span class="bg-blue-100 text-blue-900 border border-blue-300 px-2 py-0.5 rounded text-xs font-black">創刊號</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-navy-700 font-bold">Finance & Accounting Weekly Insights Hub — Vol. 01</p>
+                    </div>
+                </div>
+                <nav class="hidden lg:flex space-x-6 text-base font-bold text-slate-700">
+                    <a href="#weekly-hub" class="hover:text-navy-700 transition-colors">每週知識庫</a>
+                    <a href="#summary" class="hover:text-navy-700 transition-colors">創刊特刊 (IFRS 18)</a>
+                    <a href="#csuite" class="hover:text-navy-700 transition-colors">高階戰略</a>
+                    <a href="#rules" class="hover:text-navy-700 transition-colors">5大類別與小計</a>
+                    <a href="#simulator" class="hover:text-navy-700 transition-colors">KPI 模擬器</a>
+                    <a href="#quiz" class="hover:text-navy-700 transition-colors">每週測驗</a>
+                    <a href="#roadmap" class="hover:text-navy-700 transition-colors">推動時程</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+        <section id="weekly-hub" class="space-y-6 scroll-mt-24">
+            <div class="border-l-8 border-navy-700 pl-5">
+                <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 bg-navy-100 text-navy-800 text-xs font-black rounded-full uppercase">Weekly Insights Portal</span>
+                    <span class="text-sm font-bold text-slate-500">每週五定期發布</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-navy-950 tracking-tight mt-1">🗓️ 每週小知識專題總覽</h2>
+                <p class="text-slate-600 text-base font-medium mt-1">
+                    歡迎來到【每週小知識】創刊專區！本刊由公司財務與會計團隊發行，旨在協助同仁、各級主管與董事會即時掌握最新國際會計準則、稅務法令變革與內部管理財務指標。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white p-6 rounded-2xl border-2 border-amber-400 shadow-md relative flex flex-col justify-between">
+                    <span class="absolute -top-3 right-4 bg-amber-400 text-navy-950 text-xs font-black px-3 py-1 rounded-full shadow">🎉 創刊號第 1 期</span>
+                    <div>
+                        <div class="text-xs text-blue-200 font-bold uppercase tracking-wider">首期特刊 ｜ 創刊發布</div>
+                        <h3 class="font-extrabold text-lg sm:text-xl mt-2 leading-snug">IFRS 18 財務表達重塑與 KPI 衝擊解析</h3>
+                        <p class="text-xs text-blue-100 mt-2">分析 5 大損益類別、強制營業利益定義及對事業部獎金與 KPI 考核之影響。</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-navy-700/80 flex items-center justify-between">
+                        <span class="text-xs text-cyan-300 font-bold">重磅專題 ｜ 互動試算</span>
+                        <a href="#summary" class="text-xs bg-white text-navy-950 px-3 py-1.5 rounded-lg font-black hover:bg-blue-100 transition-colors">立即研讀 ↓</a>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center text-xs text-slate-500 font-bold">
+                            <span>下週預告</span>
+                            <span class="px-2 py-0.5 bg-blue-50 text-blue-800 font-black rounded">第 2 期</span>
+                        </div>
+                        <h3 class="font-black text-navy-950 text-base sm:text-lg mt-2 leading-snug">全球最低稅負制 (Pillar Two) 實務指南</h3>
+                        <p class="text-xs text-slate-600 mt-2">預先評估 15% 最低稅負對跨國子公司補充稅（Top-up Tax）影響與申報流程。</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-500">國際稅務 ｜ 合規</span>
+                        <span class="text-xs text-slate-400 font-bold">下週五上線</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center text-xs text-slate-500 font-bold">
+                            <span>專題策劃</span>
+                            <span class="px-2 py-0.5 bg-blue-50 text-blue-800 font-black rounded">第 3 期</span>
+                        </div>
+                        <h3 class="font-black text-navy-950 text-base sm:text-lg mt-2 leading-snug">碳費認列與 ESG 永續會計 (IFRS S1/S2)</h3>
+                        <p class="text-xs text-slate-600 mt-2">解析氣候相關財務揭露對資產減損與財報附註之實質審計影響。</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-500">ESG 財務 ｜ 準則</span>
+                        <span class="text-xs text-slate-400 font-bold">籌備中</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center text-xs text-slate-500 font-bold">
+                            <span>專題策劃</span>
+                            <span class="px-2 py-0.5 bg-blue-50 text-blue-800 font-black rounded">第 4 期</span>
+                        </div>
+                        <h3 class="font-black text-navy-950 text-base sm:text-lg mt-2 leading-snug">營運資金（CCC）與現金流最佳化</h3>
+                        <p class="text-xs text-slate-600 mt-2">如何透過應收帳款天數（DSO）與存貨週轉控管提升企業自由現金流。</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-500">營運管理 ｜ 現金流</span>
+                        <span class="text-xs text-slate-400 font-bold">籌備中</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="summary" class="space-y-8 scroll-mt-24">
+            <div class="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-navy-800">
+                <div class="max-w-4xl space-y-4">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span class="px-3.5 py-1 bg-amber-400 text-navy-950 rounded-full text-xs font-black tracking-wide">
+                            🚀 創刊號首期焦點（第 1 期）
+                        </span>
+                        <span class="text-xs text-blue-200 font-semibold">發布單位：財務與會計專案小組</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-black leading-tight tracking-tight">IFRS 18 財務表達重塑：提升損益透明度與可比性</h2>
+                    <p class="text-blue-100 text-base sm:text-lg leading-relaxed font-normal">
+                        國際會計準則理事會（IASB）近十年來最重大的財報表達改革，徹底規範損益表結構、管理績效指標（MPMs）揭露以及現金流量表之分類基準。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mt-10 pt-8 border-t border-navy-700/80">
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/15 shadow-sm">
+                        <div class="text-xs sm:text-sm font-semibold text-blue-200">正式生效日期</div>
+                        <div class="text-2xl sm:text-3xl font-black text-white mt-1">2027/01/01</div>
+                        <div class="text-xs text-blue-200/80 mt-1">（需含 2026 比較期）</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/15 shadow-sm">
+                        <div class="text-xs sm:text-sm font-semibold text-blue-200">損益表結構</div>
+                        <div class="text-2xl sm:text-3xl font-black text-cyan-300 mt-1">5 大類別</div>
+                        <div class="text-xs text-blue-200/80 mt-1">與 2 大強制小計</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/15 shadow-sm">
+                        <div class="text-xs sm:text-sm font-semibold text-blue-200">非 GAAP 指標</div>
+                        <div class="text-2xl sm:text-3xl font-black text-amber-300 mt-1">MPMs 納審</div>
+                        <div class="text-xs text-blue-200/80 mt-1">納入財報附註審計</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/15 shadow-sm">
+                        <div class="text-xs sm:text-sm font-semibold text-blue-200">現金流量表起算點</div>
+                        <div class="text-2xl sm:text-3xl font-black text-emerald-300 mt-1">營業利益</div>
+                        <div class="text-xs text-blue-200/80 mt-1">取代舊制稅前淨利</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-8 border-2 border-blue-100 shadow-sm space-y-3">
+                <h3 class="text-xl sm:text-2xl font-black text-navy-950 flex items-center gap-3">
+                    <span class="text-2xl">💡</span> 創刊導覽：本工具目的與使用者指引
+                </h3>
+                <p class="text-slate-700 text-base leading-relaxed">
+                    作為【每週小知識】的創刊號，本應用程式將《IFRS 18 每週小知識與實務指南》轉化為具體的互動決策支援工具。您可透過下方區塊進行高階戰略評估、視覺化探索新損益表分類規則、使用「KPI 衝擊試算器」模擬營業淨利率的扭曲程度，並查看會計與 IT 團隊的 2025–2027 導入執行行動清單。
+                </p>
+            </div>
+        </section>
+
+        <section id="csuite" class="space-y-8 scroll-mt-24">
+            <div class="border-l-8 border-navy-700 pl-5">
+                <h2 class="text-2xl sm:text-3xl font-black text-navy-950 tracking-tight">貳、高階主管（C-Suite）戰略影響矩陣</h2>
+                <p class="text-slate-600 text-base font-medium mt-1">對 C-Suite 而言，IFRS 18 不僅是會計處理調整，更是資本市場溝通與內部 KPI 考核的重新定義。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:border-navy-600 transition-all space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <span class="font-extrabold text-navy-950 text-lg sm:text-xl">📌 營業利益（Operating Profit）定義</span>
+                        <span class="px-3.5 py-1 bg-navy-100 text-navy-800 text-sm font-bold rounded-full">強制統一</span>
+                    </div>
+                    <div class="space-y-3 text-base">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-500 block text-xs uppercase tracking-wider mb-1">現行做法（IAS 1）</span>
+                            <p class="text-slate-800">各家企業定義不一，彈性較大（部分公司包含投資收益或外匯損益，部分不含）。</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                            <span class="font-bold text-navy-700 block text-xs uppercase tracking-wider mb-1">IFRS 18 新制影響</span>
+                            <p class="text-navy-950 font-bold">統一強制定義為殘餘類別，不可自由增刪，資產處分與營業外匯損益強制計入。</p>
+                        </div>
+                        <div class="pt-2">
+                            <span class="text-sm font-extrabold text-navy-950 block">主管戰略建議：</span>
+                            <p class="text-sm text-slate-700 font-medium mt-1">重新評估公司現行內部 BU 管理報表與 KPI，避免「不可控因素」影響業務獎金發放。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:border-navy-600 transition-all space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <span class="font-extrabold text-navy-950 text-lg sm:text-xl">📌 替代性績效指標（Non-GAAP / MPMs）</span>
+                        <span class="px-3.5 py-1 bg-amber-100 text-amber-900 text-sm font-bold rounded-full">納入審計</span>
+                    </div>
+                    <div class="space-y-3 text-base">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-500 block text-xs uppercase tracking-wider mb-1">現行做法（IAS 1）</span>
+                            <p class="text-slate-800">常於法說會或年報提及（如 Adjusted EBITDA），不受會計師審計，各自表述。</p>
+                        </div>
+                        <div class="bg-amber-50/80 p-4 rounded-xl border border-amber-200">
+                            <span class="font-bold text-amber-900 block text-xs uppercase tracking-wider mb-1">IFRS 18 新制影響</span>
+                            <p class="text-slate-900 font-bold">凡公開溝通使用且非 IFRS 標準指標，須於財報附註專區揭露計算邏輯與調節表。</p>
+                        </div>
+                        <div class="pt-2">
+                            <span class="text-sm font-extrabold text-navy-950 block">主管戰略建議：</span>
+                            <p class="text-sm text-slate-700 font-medium mt-1">檢視法說會常用之「調整後指標」，評估揭露成本與資訊揭露合規風險。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:border-navy-600 transition-all space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <span class="font-extrabold text-navy-950 text-lg sm:text-xl">📌 投資人關係與市場溝通（IR）</span>
+                        <span class="px-3.5 py-1 bg-blue-100 text-blue-900 text-sm font-bold rounded-full">高度可比</span>
+                    </div>
+                    <div class="space-y-3 text-base">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-500 block text-xs uppercase tracking-wider mb-1">現行做法（IAS 1）</span>
+                            <p class="text-slate-800">財報損益表結構彈性大，有利於企業包裝特定經營成果。</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                            <span class="font-bold text-navy-700 block text-xs uppercase tracking-wider mb-1">IFRS 18 新制影響</span>
+                            <p class="text-navy-950 font-bold">結構標準化，同業間財務比率（如營業利益率）將不再存在彈性解釋空間。</p>
+                        </div>
+                        <div class="pt-2">
+                            <span class="text-sm font-extrabold text-navy-950 block">主管戰略建議：</span>
+                            <p class="text-sm text-slate-700 font-medium mt-1">提早於 2026 年測算新制損益表現，擬定資本市場與分析師的溝通論述。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:border-navy-600 transition-all space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <span class="font-extrabold text-navy-950 text-lg sm:text-xl">📌 資訊系統與流程改版（ERP / IT）</span>
+                        <span class="px-3.5 py-1 bg-emerald-100 text-emerald-900 text-sm font-bold rounded-full">系統升級</span>
+                    </div>
+                    <div class="space-y-3 text-base">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-500 block text-xs uppercase tracking-wider mb-1">現行做法（IAS 1）</span>
+                            <p class="text-slate-800">著重於傳統會計科目記帳之正確性。</p>
+                        </div>
+                        <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
+                            <span class="font-bold text-emerald-900 block text-xs uppercase tracking-wider mb-1">IFRS 18 新制影響</span>
+                            <p class="text-slate-900 font-bold">ERP 系統科目表（COA）、結算流程、費用性質/功能雙重分析皆須重新設計。</p>
+                        </div>
+                        <div class="pt-2">
+                            <span class="text-sm font-extrabold text-navy-950 block">主管戰略建議：</span>
+                            <p class="text-sm text-slate-700 font-medium mt-1">儘快批准專案預算，召集財務、HR 與 IT 部門成立跨單位小組。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rules" class="space-y-8 scroll-mt-24">
+            <div class="border-l-8 border-navy-700 pl-5">
+                <h2 class="text-2xl sm:text-3xl font-black text-navy-950 tracking-tight">參、會計實務：損益表 5 大類別與 2 大強制小計</h2>
+                <p class="text-slate-600 text-base font-medium mt-1">點擊下方不同類別頁籤，查看其詳細定義、涵蓋科目及強制小計規範。</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border-2 border-slate-200 shadow-sm overflow-hidden">
+                <div class="flex overflow-x-auto bg-slate-100 border-b border-slate-200">
+                    <button onclick="switchCategory('operating')" id="tab-operating" class="tab-btn px-6 py-4 text-base sm:text-lg font-bold text-slate-600 border-b-4 border-transparent hover:text-navy-800 whitespace-nowrap active">
+                        1. 營業（Operating）
+                    </button>
+                    <button onclick="switchCategory('investing')" id="tab-investing" class="tab-btn px-6 py-4 text-base sm:text-lg font-bold text-slate-600 border-b-4 border-transparent hover:text-navy-800 whitespace-nowrap">
+                        2. 投資（Investing）
+                    </button>
+                    <button onclick="switchCategory('financing')" id="tab-financing" class="tab-btn px-6 py-4 text-base sm:text-lg font-bold text-slate-600 border-b-4 border-transparent hover:text-navy-800 whitespace-nowrap">
+                        3. 籌資（Financing）
+                    </button>
+                    <button onclick="switchCategory('tax_disc')" id="tab-tax_disc" class="tab-btn px-6 py-4 text-base sm:text-lg font-bold text-slate-600 border-b-4 border-transparent hover:text-navy-800 whitespace-nowrap">
+                        4/5. 所得稅與停業單位
+                    </button>
+                </div>
+
+                <div class="p-8">
+                    <div id="content-operating" class="category-content space-y-5">
+                        <div class="flex items-center gap-3 text-navy-800 font-black text-xl sm:text-2xl">
+                            <span>🏢 營業類別（Residual Category 殘餘類別）</span>
+                        </div>
+                        <p class="text-base text-slate-700 leading-relaxed">
+                            凡不屬於投資、籌資、所得稅及停業單位的收益與費損，全數強制歸入此類別。
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                                <h4 class="text-sm font-extrabold text-slate-500 uppercase tracking-wider mb-3">典型包含項目：</h4>
+                                <ul class="list-disc list-inside text-base text-slate-800 space-y-2 font-medium">
+                                    <li>主營業務收入、銷貨成本</li>
+                                    <li>推銷費用、管理費用、研發費用</li>
+                                    <li><strong class="text-navy-900 underline decoration-blue-500 decoration-2">處分不動產廠房及設備（PPE）之損益</strong>（新制強制）</li>
+                                    <li><strong class="text-navy-900 underline decoration-blue-500 decoration-2">營業相關外幣兌換損益</strong>（應收/應付帳款匯兌）</li>
+                                    <li>政府補助與員工裁員重組費用</li>
+                                </ul>
+                            </div>
+                            <div class="bg-blue-50 p-6 rounded-xl border-2 border-blue-200 flex flex-col justify-between">
+                                <div>
+                                    <h4 class="text-sm font-extrabold text-navy-800 uppercase tracking-wider mb-2">【強制小計 1】</h4>
+                                    <div class="text-xl sm:text-2xl font-black text-navy-950">營業利益 / 損失 (Operating Profit)</div>
+                                    <p class="text-sm sm:text-base text-slate-700 font-medium mt-3 leading-relaxed">
+                                        損益表中第一道強制小計，不容許企業自行刪減或更改名稱。為損益表中最關鍵的營運績效指標。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="content-investing" class="category-content hidden space-y-5">
+                        <div class="flex items-center gap-3 text-navy-800 font-black text-xl sm:text-2xl">
+                            <span>📈 投資類別（Investing Category）</span>
+                        </div>
+                        <p class="text-base text-slate-700 leading-relaxed">
+                            涵蓋獨立於主要營業活動之外的資產投資報酬與權益法損益。
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                                <h4 class="text-sm font-extrabold text-slate-500 uppercase tracking-wider mb-3">典型包含項目：</h4>
+                                <ul class="list-disc list-inside text-base text-slate-800 space-y-2 font-medium">
+                                    <li>採用權益法認列之關聯企業及合資損益</li>
+                                    <li>投資性不動產租金收入及公務價值變動</li>
+                                    <li>非主營業務金融資產之股利與處分損益</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50 p-6 rounded-xl border-2 border-amber-200">
+                                <h4 class="text-sm font-extrabold text-amber-900 uppercase tracking-wider mb-2">【強制小計 2】</h4>
+                                <div class="text-xl sm:text-2xl font-black text-amber-950">籌資及所得稅前淨利 (Profit before Financing & Income Taxes)</div>
+                                <p class="text-sm sm:text-base text-slate-700 font-medium mt-3 leading-relaxed">
+                                    損益表中第二道強制小計，計算「營業利益 + 投資類別收益/損失」，便於衡量企業剔除負債融資前的整體營運與投資績效。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="content-financing" class="category-content hidden space-y-5">
+                        <div class="flex items-center gap-3 text-navy-800 font-black text-xl sm:text-2xl">
+                            <span>💳 籌資類別（Financing Category）</span>
+                        </div>
+                        <p class="text-base text-slate-700 leading-relaxed">
+                            與企業資本結構、負債融資及現金等價物管理相關之費用與收益。
+                        </p>
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                            <h4 class="text-sm font-extrabold text-slate-500 uppercase tracking-wider mb-3">典型包含項目（非金融企業）：</h4>
+                            <ul class="list-disc list-inside text-base text-slate-800 space-y-2 font-medium">
+                                <li>銀行借款與應付債券之利息費用</li>
+                                <li>租賃負債之利息費用</li>
+                                <li>現金及現金等價物之利息收入/費用</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div id="content-tax_disc" class="category-content hidden space-y-5">
+                        <div class="flex items-center gap-3 text-navy-800 font-black text-xl sm:text-2xl">
+                            <span>⚖️ 所得稅與停業單位類別</span>
+                        </div>
+                        <p class="text-base text-slate-700 leading-relaxed">
+                            延續現行標準，獨立列報相關稅額與已終止部門之經營結果。
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                                <h4 class="font-extrabold text-base text-slate-900 mb-2">所得稅（Income Taxes）</h4>
+                                <p class="text-sm text-slate-700">按 IAS 12 規定計算之本期與遞延所得稅費用。</p>
+                            </div>
+                            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                                <h4 class="font-extrabold text-base text-slate-900 mb-2">停業單位（Discontinued Operations）</h4>
+                                <p class="text-sm text-slate-700">按 IFRS 5 規定表達之停業單位稅後損益。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-navy-950 text-slate-100 rounded-2xl p-8 shadow-xl space-y-6">
+                <h3 class="text-lg sm:text-xl font-black text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-navy-800 pb-4">
+                    <span>📑 IFRS 18 綜合損益表標準結構範本（製造/零售業）</span>
+                    <span class="text-sm font-bold text-blue-300">藍色亮色標示為強制小計</span>
+                </h3>
+                <div class="space-y-3 font-mono text-sm sm:text-base">
+                    <div class="flex justify-between py-1.5 border-b border-navy-900 text-slate-300">
+                        <span>營業收入 (Revenue)</span> <span class="text-slate-200 font-bold">100,000</span>
+                    </div>
+                    <div class="flex justify-between py-1.5 border-b border-navy-900 text-slate-300 pl-6">
+                        <span>營業成本 (Cost of Sales)</span> <span class="text-slate-400">(60,000)</span>
+                    </div>
+                    <div class="flex justify-between py-1.5 border-b border-navy-900 font-extrabold text-slate-100">
+                        <span>營業毛利 (Gross Profit)</span> <span>40,000</span>
+                    </div>
+                    <div class="flex justify-between py-1.5 border-b border-navy-900 text-slate-300 pl-6">
+                        <span>推銷及管理費用 (Selling & Admin Expenses)</span> <span class="text-slate-400">(15,000)</span>
+                    </div>
+                    <div class="flex justify-between py-1.5 border-b border-navy-900 text-slate-300 pl-6">
+                        <span>其他營業收益及費損 (如：處分 PPE 損益、匯兌損益)</span> <span class="text-slate-400">(2,000)</span>
+                    </div>
+                    <div class="flex justify-between py-3 bg-blue-900/90 px-4 rounded-xl text-blue-100 font-black text-base sm:text-lg border-l-8 border-blue-400 shadow-inner">
+                        <span>👉【強制小計 1】：營業利益 (Operating Profit)</span> <span>23,000</span>
+                    </div>
+                    <div class="flex justify-between py-1.5 border-b border-navy-900 text-slate-300 pl-6">
+                        <span>採用權益法認列之關聯企業損益 (投資類別)</span> <span class="text-slate-200 font-bold">3,000</span>
+                    </div>
+                    <div class="flex justify-between py-1.5 border-b border-navy-900 text-slate-300 pl-6">
+                        <span>投資性不動產租金與公務價值變動 (投資類別)</span> <span class="text-slate-200 font-bold">1,000</span>
+                    </div>
+                    <div class="flex justify-between py-3 bg-amber-950/90 px-4 rounded-xl text-amber-200 font-black text-base sm:text-lg border-l-8 border-amber-400 shadow-inner">
+                        <span>👉【強制小計 2】：籌資及所得稅前淨利 (Profit before Financing & Income Taxes)</span> <span>27,000</span>
+                    </div>
+                    <div class="flex justify-between py-1.5 border-b border-navy-900 text-slate-300 pl-6">
+                        <span>借款利息費用 / 財務成本 (籌資類別)</span> <span class="text-slate-400">(2,000)</span>
+                    </div>
+                    <div class="flex justify-between py-1.5 border-b border-navy-900 font-extrabold text-slate-100">
+                        <span>稅前淨利 (Profit before Tax)</span> <span>25,000</span>
+                    </div>
+                    <div class="flex justify-between py-1.5 border-b border-navy-900 text-slate-300 pl-6">
+                        <span>所得稅費用 (Income Taxes)</span> <span class="text-slate-400">(5,000)</span>
+                    </div>
+                    <div class="flex justify-between py-3 bg-emerald-900/90 px-4 rounded-xl text-emerald-100 font-black text-base sm:text-lg border-l-8 border-emerald-400 shadow-inner">
+                        <span>【總計】：本期淨利 (Profit for the Period)</span> <span>20,000</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulator" class="space-y-8 scroll-mt-24">
+            <div class="border-l-8 border-navy-700 pl-5">
+                <h2 class="text-2xl sm:text-3xl font-black text-navy-950 tracking-tight">肆、專題互動試算：IFRS 18 對「營業淨利率 KPI」衝擊模擬器</h2>
+                <p class="text-slate-600 text-base font-medium mt-1">
+                    此工具幫助您實時模擬：當外匯波動或處分廠房設備（不可控項目）發生時，現行 IAS 1、新制 IFRS 18 與內部「可控營業利益」的數據差異。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white rounded-3xl p-8 border-2 border-slate-200 shadow-md">
+                <div class="lg:col-span-5 space-y-6">
+                    <h3 class="font-extrabold text-navy-950 text-lg border-b border-slate-200 pb-3 flex items-center justify-between">
+                        <span>🎛️ 調整經營與處分數據</span>
+                        <button onclick="resetSimulator()" class="text-sm text-navy-700 hover:underline font-bold">重設預設值</button>
+                    </h3>
+
+                    <div class="space-y-4 text-sm font-bold">
+                        <div>
+                            <label class="block text-slate-800 mb-1.5">主營業務收入 (Revenue)</label>
+                            <input type="number" id="sim-revenue" value="1000" class="w-full px-4 py-2 text-base border-2 border-slate-200 rounded-xl focus:border-navy-600 focus:outline-none" oninput="updateSimulator()">
+                        </div>
+                        <div>
+                            <label class="block text-slate-800 mb-1.5">營業成本及日常管銷 (Cost & OpEx)</label>
+                            <input type="number" id="sim-opex" value="850" class="w-full px-4 py-2 text-base border-2 border-slate-200 rounded-xl focus:border-navy-600 focus:outline-none" oninput="updateSimulator()">
+                        </div>
+
+                        <div class="p-5 bg-amber-50 rounded-2xl border-2 border-amber-200 space-y-4">
+                            <span class="font-black text-amber-950 block text-sm">⚠️ 不可控 / 一次性項目（IFRS 18 強制列入營業利益）</span>
+                            <div>
+                                <div class="flex justify-between mb-1 text-sm">
+                                    <label class="text-slate-800">處分舊廠房/設備損益 (PPE Gain/Loss)</label>
+                                    <span id="sim-ppe-val" class="font-black text-amber-900">-30</span>
+                                </div>
+                                <input type="range" id="sim-ppe" min="-100" max="100" value="-30" class="w-full accent-amber-700 h-2 bg-amber-200 rounded-lg cursor-pointer" oninput="updateSimulator()">
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1 text-sm">
+                                    <label class="text-slate-800">營業外幣兌換損益 (FX Gain/Loss)</label>
+                                    <span id="sim-fx-val" class="font-black text-amber-900">-20</span>
+                                </div>
+                                <input type="range" id="sim-fx" min="-80" max="80" value="-20" class="w-full accent-amber-700 h-2 bg-amber-200 rounded-lg cursor-pointer" oninput="updateSimulator()">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-slate-800 mb-1.5">關聯企業轉投資收益（現行部分企業歸入營業，新制移至投資）</label>
+                            <input type="number" id="sim-equity" value="40" class="w-full px-4 py-2 text-base border-2 border-slate-200 rounded-xl focus:border-navy-600 focus:outline-none" oninput="updateSimulator()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+                    <div>
+                        <h3 class="font-extrabold text-navy-950 text-lg border-b border-slate-200 pb-3">
+                            📈 營業利益比較分析
+                        </h3>
+                        <div class="chart-container mt-4">
+                            <canvas id="kpiChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 text-center bg-slate-50 p-4 rounded-2xl border-2 border-slate-200">
+                        <div class="p-2">
+                            <span class="text-xs sm:text-sm font-bold text-slate-500 block">舊制（IAS 1 慣用）</span>
+                            <span id="res-ias1-margin" class="text-lg sm:text-2xl font-black text-slate-800">19.0%</span>
+                            <span id="res-ias1-amt" class="text-xs sm:text-sm text-slate-500 font-semibold block">$190</span>
+                        </div>
+                        <div class="bg-blue-100/80 border-2 border-blue-300 rounded-xl p-2">
+                            <span class="text-xs sm:text-sm font-bold text-navy-900 block">IFRS 18 官方新制</span>
+                            <span id="res-ifrs18-margin" class="text-lg sm:text-2xl font-black text-navy-800">10.0%</span>
+                            <span id="res-ifrs18-amt" class="text-xs sm:text-sm text-navy-700 font-semibold block">$100</span>
+                        </div>
+                        <div class="bg-emerald-100/80 border-2 border-emerald-300 rounded-xl p-2">
+                            <span class="text-xs sm:text-sm font-bold text-emerald-900 block">內部「可控」KPI</span>
+                            <span id="res-ctrl-margin" class="text-lg sm:text-2xl font-black text-emerald-800">15.0%</span>
+                            <span id="res-ctrl-amt" class="text-xs sm:text-sm text-emerald-700 font-semibold block">$150</span>
+                        </div>
+                    </div>
+
+                    <div id="sim-alert" class="p-4 bg-amber-50 border-l-8 border-amber-500 rounded-xl text-sm text-amber-950 font-medium leading-relaxed shadow-sm">
+                        ⚠️ <strong>戰略警訊</strong>：在目前情境下，若直接採用 IFRS 18 官方營業淨利率作為事業部 KPI，由於處分設備損失與外匯波動，將使同仁 KPI 達成率急降 <strong>5.0%</strong>！建議採用【方案 B：分層考核】。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="space-y-8 scroll-mt-24">
+            <div class="border-l-8 border-navy-700 pl-5">
+                <span class="text-xs font-black text-blue-700 uppercase tracking-wider">Interactive Learning</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-navy-950 tracking-tight mt-0.5">伍、每週財經小知識 1 分鐘自我測驗</h2>
+                <p class="text-slate-600 text-base font-medium mt-1">點擊下方觀念卡片測試您的理解程度，幫助您快速檢視 IFRS 18 關鍵會計條款。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 border-2 border-slate-200 shadow-sm space-y-4 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-extrabold text-navy-700 bg-blue-50 px-3 py-1 rounded-full w-max mb-3">考點 1 ｜ 營業利益定義</div>
+                        <h3 class="font-extrabold text-navy-950 text-base sm:text-lg">在 IFRS 18 下，出售舊廠房設備的損失應歸為哪一類？</h3>
+                    </div>
+                    <div id="q1-answer" class="hidden p-4 bg-emerald-50 border border-emerald-300 rounded-xl text-sm text-emerald-950 font-medium">
+                        ✅ <strong>正確答案：營業類別（Operating）</strong><br>
+                        IFRS 18 將營業類別設為「殘餘類別」，處分營業用不動產廠房及設備（PPE）損益強制歸入營業利益。
+                    </div>
+                    <button onclick="toggleAnswer('q1-answer')" class="w-full py-2.5 bg-navy-900 text-white rounded-xl font-bold hover:bg-navy-800 transition-colors text-sm">
+                        顯示答案與解析
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border-2 border-slate-200 shadow-sm space-y-4 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-extrabold text-amber-800 bg-amber-50 px-3 py-1 rounded-full w-max mb-3">考點 2 ｜ MPMs 揭露</div>
+                        <h3 class="font-extrabold text-navy-950 text-base sm:text-lg">法說會若提及「Adjusted EBITDA」，需要被審計嗎？</h3>
+                    </div>
+                    <div id="q2-answer" class="hidden p-4 bg-emerald-50 border border-emerald-300 rounded-xl text-sm text-emerald-950 font-medium">
+                        ✅ <strong>正確答案：需要納入附註審計！</strong><br>
+                        若在財報外公開溝通使用自訂指標（MPM），需於財報附註專區揭露與 IFRS 利益之調節表並受會計師查核。
+                    </div>
+                    <button onclick="toggleAnswer('q2-answer')" class="w-full py-2.5 bg-navy-900 text-white rounded-xl font-bold hover:bg-navy-800 transition-colors text-sm">
+                        顯示答案與解析
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border-2 border-slate-200 shadow-sm space-y-4 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-extrabold text-blue-800 bg-blue-50 px-3 py-1 rounded-full w-max mb-3">考點 3 ｜ 現金流量表</div>
+                        <h3 class="font-extrabold text-navy-950 text-base sm:text-lg">間接法營業現金流起算點在 IFRS 18 下改成什麼？</h3>
+                    </div>
+                    <div id="q3-answer" class="hidden p-4 bg-emerald-50 border border-emerald-300 rounded-xl text-sm text-emerald-950 font-medium">
+                        ✅ <strong>正確答案：營業利益（Operating Profit）</strong><br>
+                        IAS 7 修訂後統一以「營業利益」作為起算點，取消舊制以稅前淨利或本期淨利起算的自由選擇權。
+                    </div>
+                    <button onclick="toggleAnswer('q3-answer')" class="w-full py-2.5 bg-navy-900 text-white rounded-xl font-bold hover:bg-navy-800 transition-colors text-sm">
+                        顯示答案與解析
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" class="space-y-8 scroll-mt-24">
+            <div class="border-l-8 border-navy-700 pl-5">
+                <h2 class="text-2xl sm:text-3xl font-black text-navy-950 tracking-tight">陸、企業導入 Roadmap 與行動清單 CheckList</h2>
+                <p class="text-slate-600 text-base font-medium mt-1">2025 年至 2027 年上路前，會計與專案團隊分階段落實工作。</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-2xl p-6 border-t-8 border-navy-700 border-x border-b border-slate-200 shadow-sm">
+                    <span class="text-xs font-black text-navy-700 uppercase tracking-wider">階段一 ｜ 2025 Q3-Q4</span>
+                    <h4 class="font-black text-navy-950 text-base sm:text-lg mt-1">落差分析與科目映射</h4>
+                    <p class="text-sm text-slate-600 mt-2 font-medium">檢視會計科目表 (COA)，將現行損益科目重新對照 mapping 至 5 大類別。</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border-t-8 border-navy-700 border-x border-b border-slate-200 shadow-sm">
+                    <span class="text-xs font-black text-navy-700 uppercase tracking-wider">階段二 ｜ 2026 Q1-Q3</span>
+                    <h4 class="font-black text-navy-950 text-base sm:text-lg mt-1">ERP系統修改與流程調整</h4>
+                    <p class="text-sm text-slate-600 mt-2 font-medium">調整 ERP 報表模組，設定費用「性質」與「功能」雙重分析機制與 MPMs 盤點。</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border-t-8 border-amber-500 border-x border-b border-slate-200 shadow-sm">
+                    <span class="text-xs font-black text-amber-800 uppercase tracking-wider">階段三 ｜ 2026 Q4</span>
+                    <h4 class="font-black text-navy-950 text-base sm:text-lg mt-1">2026數字平行開跑</h4>
+                    <p class="text-sm text-slate-600 mt-2 font-medium">產出符合 IFRS 18 之 2026 比較期資料，重算 KPI 歷史基期並校正 2027 目標。</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border-t-8 border-emerald-500 border-x border-b border-slate-200 shadow-sm">
+                    <span class="text-xs font-black text-emerald-800 uppercase tracking-wider">階段四 ｜ 2027 Q1</span>
+                    <h4 class="font-black text-navy-950 text-base sm:text-lg mt-1">正式發布 IFRS 18 財報</h4>
+                    <p class="text-sm text-slate-600 mt-2 font-medium">發布符合新制之財務報表，附註揭露 MPMs 與調節表，並受會計師審計。</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-8 border-2 border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200 pb-4 gap-2">
+                    <h3 class="font-black text-navy-950 text-lg sm:text-xl">✅ 專案小組執行進度 CheckList（點擊勾選標記完成）</h3>
+                    <span id="checklist-progress" class="text-sm font-extrabold px-3 py-1 bg-blue-100 text-navy-800 rounded-full">已完成 0 / 5 項</span>
+                </div>
+
+                <div class="space-y-3 text-base">
+                    <label class="flex items-start gap-4 p-3.5 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-200">
+                        <input type="checkbox" class="task-check w-5 h-5 mt-1 rounded border-slate-300 text-navy-700 focus:ring-navy-600" onchange="updateProgress()">
+                        <div class="space-y-0.5">
+                            <span class="font-extrabold text-navy-950 text-base sm:text-lg block">會計科目 mapping 盤點：</span>
+                            <span class="text-slate-700 font-medium">釐清處分資產損益、外幣兌換損益等項目應歸屬營業或投資類別。</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-4 p-3.5 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-200">
+                        <input type="checkbox" class="task-check w-5 h-5 mt-1 rounded border-slate-300 text-navy-700 focus:ring-navy-600" onchange="updateProgress()">
+                        <div class="space-y-0.5">
+                            <span class="font-extrabold text-navy-950 text-base sm:text-lg block">MPMs 指標與法說會簡報盤點：</span>
+                            <span class="text-slate-700 font-medium">確認對外提及之非 IFRS 指標，設計調節表與所得稅影響估算機制。</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-4 p-3.5 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-200">
+                        <input type="checkbox" class="task-check w-5 h-5 mt-1 rounded border-slate-300 text-navy-700 focus:ring-navy-600" onchange="updateProgress()">
+                        <div class="space-y-0.5">
+                            <span class="font-extrabold text-navy-950 text-base sm:text-lg block">ERP 資訊系統模組調整：</span>
+                            <span class="text-slate-700 font-medium">使系統能自動產出 5 大類別損益表，並能按「性質」拆分費用明細。</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-4 p-3.5 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-200">
+                        <input type="checkbox" class="task-check w-5 h-5 mt-1 rounded border-slate-300 text-navy-700 focus:ring-navy-600" onchange="updateProgress()">
+                        <div class="space-y-0.5">
+                            <span class="font-extrabold text-navy-950 text-base sm:text-lg block">與 HR 及薪酬委員會溝通 KPI：</span>
+                            <span class="text-slate-700 font-medium">制定《事業單位管理報表剔除項目規範》，釐清可控與不可控項目。</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-4 p-3.5 rounded-xl hover:bg-slate-50 cursor-pointer transition-colors border border-transparent hover:border-slate-200">
+                        <input type="checkbox" class="task-check w-5 h-5 mt-1 rounded border-slate-300 text-navy-700 focus:ring-navy-600" onchange="updateProgress()">
+                        <div class="space-y-0.5">
+                            <span class="font-extrabold text-navy-950 text-base sm:text-lg block">與簽證會計師事前審閱：</span>
+                            <span class="text-slate-700 font-medium">就分類判斷與比較期重編數字與 Auditor 進行事前確認。</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-blue-50 border-2 border-blue-200 rounded-3xl p-8 space-y-6">
+            <div class="max-w-3xl space-y-3">
+                <span class="px-3 py-1 bg-navy-900 text-white text-xs font-bold rounded-full">📩 創刊號讀者回饋專區</span>
+                <h3 class="text-2xl font-black text-navy-950">訂閱【每週小知識】電子報或向專案小組提問</h3>
+                <p class="text-slate-700 text-sm font-medium">
+                    若您對 IFRS 18 導入流程、事業部 KPI 調整或特定會計科目分拆有實務疑問，歡迎在此提交，財務專案小組將於下一期每週刊物中為您解答。
+                </p>
+            </div>
+            <form onsubmit="handleSubscribe(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <input type="text" placeholder="您的姓名與部門" required class="px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-navy-700 font-medium">
+                <input type="email" placeholder="公司 Email 信箱" required class="px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-navy-700 font-medium">
+                <button type="submit" class="bg-navy-900 hover:bg-navy-800 text-white font-extrabold rounded-xl py-3 transition-colors shadow">
+                    免費訂閱週刊 / 提交問題
+                </button>
+            </form>
+            <div id="sub-msg" class="hidden p-3 bg-emerald-100 text-emerald-900 text-sm rounded-xl font-extrabold">
+                ✅ 感謝您的訂閱！每週五新刊發布時將自動寄送至您的公司信箱。
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-navy-950 text-slate-300 py-10 text-center text-sm border-t border-navy-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 font-medium space-y-2">
+            <p class="text-base font-black text-white">公司財務與會計專案小組 ｜ 每週小知識（創刊號）</p>
+            <p class="text-slate-400">本互動專題工具僅供內部管理與實務轉型推動使用。</p>
+            <p class="pt-4 text-xs text-slate-500">© 2026 Corporate Finance Governance Team. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleAnswer(ansId) {
+            const el = document.getElementById(ansId);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        function handleSubscribe(e) {
+            e.preventDefault();
+            document.getElementById('sub-msg').classList.remove('hidden');
+        }
+
+        function switchCategory(catId) {
+            document.querySelectorAll('.category-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById('content-' + catId).classList.remove('hidden');
+            document.getElementById('tab-' + catId).classList.add('active');
+        }
+
+        let kpiChartInstance = null;
+
+        function initSimulatorChart() {
+            const ctx = document.getElementById('kpiChart').getContext('2d');
+            
+            const rawLabels = ['現行 IAS 1 損益 (含轉投資)', 'IFRS 18 官方營業利益', '內部可控 KPI 營業利益'];
+            const wrappedLabels = rawLabels.map(label => {
+                if (label.length > 16) {
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = '';
+                    words.forEach(word => {
+                        if ((currentLine + ' ' + word).trim().length > 16) {
+                            if (currentLine) lines.push(currentLine.trim());
+                            currentLine = word;
+                        } else {
+                            currentLine = (currentLine + ' ' + word).trim();
+                        }
+                    });
+                    if (currentLine) lines.push(currentLine.trim());
+                    return lines;
+                }
+                return label;
+            });
+
+            kpiChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: wrappedLabels,
+                    datasets: [{
+                        label: '營業利益金額 ($)',
+                        data: [190, 100, 150],
+                        backgroundColor: [
+                            'rgba(100, 116, 139, 0.75)',
+                            'rgba(29, 78, 216, 0.9)',
+                            'rgba(5, 150, 105, 0.9)'
+                        ],
+                        borderColor: [
+                            'rgb(71, 85, 105)',
+                            'rgb(30, 58, 138)',
+                            'rgb(4, 120, 87)'
+                        ],
+                        borderWidth: 2,
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                        return label.join(' ');
+                                    } else {
+                                        return label;
+                                    }
+                                },
+                                label: function(context) {
+                                    return ` 利益金額: $${context.raw}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(226, 232, 240, 0.8)' },
+                            ticks: { font: { size: 13, weight: 'bold' } },
+                            title: { display: true, text: '利益金額 ($)', font: { size: 13, weight: 'bold' } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 13, weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+
+            updateSimulator();
+        }
+
+        function updateSimulator() {
+            const revenue = parseFloat(document.getElementById('sim-revenue').value) || 0;
+            const opex = parseFloat(document.getElementById('sim-opex').value) || 0;
+            const ppe = parseFloat(document.getElementById('sim-ppe').value) || 0;
+            const fx = parseFloat(document.getElementById('sim-fx').value) || 0;
+            const equity = parseFloat(document.getElementById('sim-equity').value) || 0;
+
+            document.getElementById('sim-ppe-val').innerText = (ppe >= 0 ? '+' : '') + ppe;
+            document.getElementById('sim-fx-val').innerText = (fx >= 0 ? '+' : '') + fx;
+
+            const coreProfit = revenue - opex;
+            const ias1Profit = coreProfit + equity;
+            const ifrs18Profit = coreProfit + ppe + fx;
+
+            const ias1Margin = revenue > 0 ? ((ias1Profit / revenue) * 100).toFixed(1) : '0.0';
+            const ifrs18Margin = revenue > 0 ? ((ifrs18Profit / revenue) * 100).toFixed(1) : '0.0';
+            const ctrlMargin = revenue > 0 ? ((coreProfit / revenue) * 100).toFixed(1) : '0.0';
+
+            document.getElementById('res-ias1-margin').innerText = ias1Margin + '%';
+            document.getElementById('res-ias1-amt').innerText = '$' + ias1Profit;
+
+            document.getElementById('res-ifrs18-margin').innerText = ifrs18Margin + '%';
+            document.getElementById('res-ifrs18-amt').innerText = '$' + ifrs18Profit;
+
+            document.getElementById('res-ctrl-margin').innerText = ctrlMargin + '%';
+            document.getElementById('res-ctrl-amt').innerText = '$' + coreProfit;
+
+            if (kpiChartInstance) {
+                kpiChartInstance.data.datasets[0].data = [ias1Profit, ifrs18Profit, coreProfit];
+                kpiChartInstance.update();
+            }
+
+            const diffMargin = (ctrlMargin - ifrs18Margin).toFixed(1);
+            const alertEl = document.getElementById('sim-alert');
+            
+            if (Math.abs(diffMargin) > 0.1) {
+                alertEl.innerHTML = `⚠️ <strong>戰略警訊</strong>：在新制情境下，因處分資產或外匯波動（非主營業務），使 IFRS 18 官方營業淨利率與內部可控利益相差 <strong>${Math.abs(diffMargin)}%</strong>！直接將官方數字作為獎金考核將引發公平性爭議。建議採用【方案 B：分層考核】。`;
+            } else {
+                alertEl.innerHTML = `✅ <strong>數據平穩</strong>：目前無顯著外匯或一次性處分損益，官方 IFRS 18 營業利益與內部可控利益大致吻合。`;
+            }
+        }
+
+        function resetSimulator() {
+            document.getElementById('sim-revenue').value = 1000;
+            document.getElementById('sim-opex').value = 850;
+            document.getElementById('sim-ppe').value = -30;
+            document.getElementById('sim-fx').value = -20;
+            document.getElementById('sim-equity').value = 40;
+            updateSimulator();
+        }
+
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.task-check');
+            let checkedCount = 0;
+            checkboxes.forEach(cb => { if(cb.checked) checkedCount++; });
+            
+            const progressBadge = document.getElementById('checklist-progress');
+            progressBadge.innerText = `已完成 ${checkedCount} / ${checkboxes.length} 項`;
+            if (checkedCount === checkboxes.length) {
+                progressBadge.className = "text-sm font-extrabold px-3 py-1 bg-emerald-100 text-emerald-900 rounded-full";
+            } else {
+                progressBadge.className = "text-sm font-extrabold px-3 py-1 bg-blue-100 text-navy-800 rounded-full";
+            }
+        }
+
+        window.addEventListener('load', () => {
+            initSimulatorChart();
+        });
+    </script>
+</body>
+</html>
